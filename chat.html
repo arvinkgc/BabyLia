@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5f0"><title>BabyLia | Family Chat</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#292d2a;--muted:#747b75;--line:#e7e8e2;--green:#527c69;--green-soft:#eaf2ed;--shadow:0 5px 20px rgba(35,42,37,.045)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:26px 20px 48px}
+.chat-card{padding:20px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);min-width:0}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.chat-head h2{font-size:20px;margin:2px 0 3px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:750}
+.muted{color:var(--muted);font-size:13px}.chat-head #chatStatus{color:var(--green)!important;font-size:12px!important;line-height:1.4!important;font-weight:700!important}
+.chat-identity{display:flex;gap:8px;align-items:center;margin-bottom:13px;flex-wrap:wrap}
+.chat-identity input{max-width:240px;min-height:40px;padding:8px 10px;font-size:14px}
+input,textarea{font:inherit;border:1px solid #dedfd9;border-radius:10px;padding:10px 11px;background:#fff;color:var(--ink);min-width:0}
+.chat-messages{height:min(58vh,560px);min-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:14px;background:#faf9f6;border:1px solid var(--line);border-radius:13px}
+.chat-empty{text-align:center;color:var(--muted);font-size:13px;margin:auto;padding:20px}
+.chat-message{max-width:82%;align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:9px 11px;overflow-wrap:anywhere}
+.chat-message.mine{align-self:flex-end;background:var(--green-soft);border-color:#d6e5da;border-radius:12px 12px 3px 12px}
+.chat-meta{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted);margin-bottom:3px}
+.chat-author{font-weight:750;color:var(--green)}.chat-text{white-space:pre-wrap;font-size:14px}
+.chat-compose{display:flex;gap:8px;margin-top:11px;align-items:flex-end}
+.chat-compose textarea{flex:1;min-height:44px;max-height:120px;resize:vertical}
+.chat-compose button{flex-shrink:0}
+.chat-hint{font-size:12px;color:var(--muted);margin-top:8px}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;min-height:40px;cursor:pointer}
+.primary{background:var(--green);color:#fff}.secondary{background:#f1f2ee;color:#454b46}
+@media(max-width:700px){.wrap{padding:19px 12px 34px}.chat-card{padding:15px}.chat-messages{height:58vh;min-height:260px}.chat-message{max-width:92%}.chat-identity input{flex:1;max-width:none}.chat-compose button{padding:10px 12px}}
+@media(max-width:560px){.wrap{padding:16px 10px 30px}}
+
+/* BabyLia pastel design system */
+
+:root{
+ --bg:#faf7f3;--card:#fffefd;--ink:#403b39;--muted:#817a76;
+ --line:#eee6e0;--green:#638b73;--green-dark:#456c55;--green-soft:#edf4ed;
+ --peach:#fff0e9;--peach-strong:#f7d9ca;--blue:#edf5f8;--blue-strong:#dcecf1;
+ --gold:#fff4df;--shadow:0 5px 22px rgba(92,70,58,.065);
+}
+html,body{background:var(--bg)!important;color:var(--ink)!important}
+body,button,input,select,textarea{font-family:'Nunito',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+h1,h2,h3,.title,.brand-title{font-family:'Quicksand','Nunito',sans-serif!important;color:var(--ink)!important}
+h1,.title{font-size:clamp(25px,2.4vw,31px)!important;line-height:1.2!important;font-weight:800!important;letter-spacing:-.5px!important}
+h2{font-size:20px!important;line-height:1.3!important;font-weight:800!important}
+h3{font-size:16px!important;font-weight:800!important}
+.eyebrow{font-size:11px!important;line-height:1.4!important;letter-spacing:.14em!important;color:var(--green-dark)!important;font-weight:900!important}
+.subtitle,.date,.muted,.hint,.notice,.foot,.entry-sub,.cluster-range,.chat-hint{font-size:13px!important;line-height:1.5!important;color:var(--muted)!important}
+label,.field label{font-size:13px!important;font-weight:800!important;color:#625c58!important}
+.card,.panel,.chat-card,.stat{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:var(--shadow)!important}
+.card,.chat-card{padding:20px!important}
+.btn,button{font-family:'Nunito',sans-serif!important;font-weight:800!important}
+.btn{border-radius:12px!important}
+.primary,.tab.active{background:var(--green)!important;border-color:var(--green)!important;color:#fff!important}
+.secondary{background:#f4f1ed!important;color:#5d5752!important}
+.danger{background:#fff0ed!important;color:#b85b50!important}
+.tabs{gap:9px!important}
+.tab{font-size:14px!important;border-radius:999px!important;padding:10px 16px!important;background:#fffefd!important;border-color:var(--line)!important;color:var(--muted)!important}
+input,select,textarea{font-size:15px!important;border:1px solid #e7ded8!important;border-radius:12px!important;background:#fffefd!important;color:var(--ink)!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #c9ddce!important;border-color:var(--green)!important}
+.stat{padding:16px!important}
+.stat strong{font-family:'Quicksand',sans-serif!important;font-size:27px!important;font-weight:800!important;color:var(--ink)!important}
+.stat span{font-size:13px!important;color:var(--muted)!important}
+.icon.feed{background:var(--peach)!important}
+.icon.cluster{background:#fff0e9!important}
+.icon.diaper{background:var(--blue)!important}
+.cluster-count{background:#ffeadf!important;color:#9b6449!important}
+.side-pill{background:var(--green-soft)!important;color:var(--green-dark)!important}
+.chat-messages{background:#faf7f3!important;border-color:var(--line)!important;border-radius:15px!important}
+.chat-message.mine{background:var(--green-soft)!important;border-color:#dce9dc!important}
+.chat-message{border-radius:14px!important;border-color:var(--line)!important}
+@media(max-width:700px){
+ .card,.chat-card{padding:15px!important}
+ h2{font-size:18px!important}
+ .stat{padding:11px!important}
+ .stat strong{font-size:22px!important}
+}
+
+
+/* Reliable font application: the stylesheet is loaded in the document head. */
+html,body,button,input,select,textarea{
+ font-family:'Nunito',Arial,sans-serif!important;
+}
+h1,h2,h3,h4,.title,.brand-title{
+ font-family:'Quicksand','Nunito',Arial,sans-serif!important;
+}
+.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}\n
+/* Shared sync/status typography */
+#syncStatus,#chatStatus{
+ font-size:12px!important;
+ line-height:1.4!important;
+ font-weight:600!important;
+ letter-spacing:0!important;
+ color:var(--green)!important;
+}
+
+
+button.icon-only-control{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+button.icon-only-control svg,.btn svg{width:14px!important;height:14px!important;max-width:14px!important;max-height:14px!important;flex:0 0 14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+
+.date{font-family:'Nunito',Arial,sans-serif!important;font-size:13px!important;line-height:1.5!important;font-weight:500!important;color:var(--muted)!important;margin-top:2px}
+
+
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
+.title{margin:3px 0 0!important}
+.status{font-size:12px!important;line-height:1.4!important;font-weight:600!important;letter-spacing:0!important;color:var(--green)!important;margin:0 2px 14px}
+.chat-card{width:100%;max-width:100%;margin:0 auto}
+.chat-head{display:none!important}
+@media(max-width:700px){header{margin-bottom:12px}}
+
+
+/* Match the Baby Care page's outer spacing and header rhythm. */
+.wrap{
+ width:100%!important;
+ max-width:1200px!important;
+ margin:0 auto!important;
+ padding:26px 20px 48px!important;
+}
+header{
+ display:flex!important;
+ align-items:flex-start!important;
+ justify-content:space-between!important;
+ gap:12px!important;
+ margin-bottom:22px!important;
+}
+.status{
+ font-size:12px!important;
+ line-height:1.4!important;
+ font-weight:600!important;
+ letter-spacing:0!important;
+ color:var(--green)!important;
+ margin:-8px 2px 14px!important;
+}
+@media(max-width:700px){
+ .wrap{padding:16px 12px 32px!important}
+ header{margin-bottom:22px!important;gap:8px!important}
+}
+@media(max-width:560px){
+ .wrap{padding:16px 10px 30px!important}
+}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+</head><body><div class="wrap">
+<header><div><div class="eyebrow">A Place to Stay Connected</div><h1 class="title">Shared Chat</h1><div class="date" id="chatTodayLabel"></div></div></header>
+<div class="status" id="chatStatus">Connecting to chat server…</div>
+<section class="chat-card" aria-label="Shared chat">
+ <div class="chat-identity" id="chatIdentity">
+  <label for="chatDisplayName" class="muted">Your Name on This Device</label>
+  <input id="chatDisplayName" maxlength="32" placeholder="Username">
+  <button class="btn secondary small icon-only-control" id="saveChatName" type="button" aria-label="Save Name" title="Save Name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg></button>
+ </div>
+ <div class="chat-messages" id="chatMessages"><div class="chat-empty">Loading messages…</div></div>
+ <form class="chat-compose" id="chatForm">
+  <textarea id="chatInput" maxlength="1000" rows="1" placeholder="Write a Message…" required></textarea>
+  <button class="btn primary" id="chatSend" type="submit">Send</button>
+ </form>
+ <div class="chat-hint">Your name is saved on this browser/device. Chat messages are stored online and visible to anyone with access to this app.</div>
+</section>
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getFirestore,collection,onSnapshot,addDoc,query,orderBy,limit,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyCIcGewvDeYcDSQSsdXmCcZ5eHGCx4oI9U",authDomain:"babylia-4a8f5.firebaseapp.com",projectId:"babylia-4a8f5",storageBucket:"babylia-4a8f5.firebasestorage.app",messagingSenderId:"792051337404",appId:"1:792051337404:web:1bc559e21d5cbc877da8b9"};
+const db=getFirestore(initializeApp(firebaseConfig));
+const $=id=>document.getElementById(id);
+
+const chatTodayLabel=$("chatTodayLabel");
+if(chatTodayLabel){
+ chatTodayLabel.textContent=new Date().toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"});
+}
+
+const makeId=()=>crypto.randomUUID();
+const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Shared chat: messages live in Firestore. Only the device identity is kept in this browser.
+const CHAT_PROFILE_KEY="sharedListsChatProfile_v1";
+let chatProfile=null,chatUnsubscribe=null,chatReady=false;
+let chatVisible=false,latestChatTimestamp=0,chatReadInitialized=false;
+let chatUnreadKey="";
+function loadChatProfile(){
+ try{chatProfile=JSON.parse(localStorage.getItem(CHAT_PROFILE_KEY)||"null")}catch{chatProfile=null}
+ if(!chatProfile||!chatProfile.deviceId)chatProfile={deviceId:makeId(),displayName:""};
+ $("chatDisplayName").value=chatProfile.displayName||"";
+}
+function saveChatProfile(){
+ const name=$("chatDisplayName").value.trim();
+ if(!name){alert("Please enter a name so others know who is chatting.");$("chatDisplayName").focus();return false}
+ chatProfile={deviceId:chatProfile?.deviceId||makeId(),displayName:name};
+ localStorage.setItem(CHAT_PROFILE_KEY,JSON.stringify(chatProfile));
+ $("chatDisplayName").value=name;
+ $("chatStatus").textContent="Chat name saved";
+ return true;
+}
+function formatChatTime(value){
+ if(!value)return "";
+ const d=value.toDate?value.toDate():new Date(value);
+ return d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+}
+function toMillis(value){
+ if(!value)return 0;
+ if(typeof value.toMillis==="function")return value.toMillis();
+ if(typeof value.toDate==="function")return value.toDate().getTime();
+ const n=new Date(value).getTime();return Number.isFinite(n)?n:0;
+}
+function notifyParentUnread(unread){
+ window.parent.postMessage({type:"babylia-chat-unread",unread},"*");
+}
+function markChatRead(){
+ if(!chatProfile?.deviceId)return;
+ const key=chatUnreadKey||("sharedListsChatRead_v1_"+chatProfile.deviceId);
+ if(latestChatTimestamp){
+  localStorage.setItem(key,String(Math.max(Number(localStorage.getItem(key)||0),latestChatTimestamp)));
+ }
+ notifyParentUnread(false);
+}
+window.addEventListener("message",event=>{
+ if(event.source!==window.parent)return;
+ if(event.data?.type==="babylia-chat-visibility"){
+  chatVisible=Boolean(event.data.visible);
+  if(chatVisible)markChatRead();
+ }
+});
+function startChat(){
+ const messagesRef=collection(db,"sharedChatMessages");
+ const chatQuery=query(messagesRef,orderBy("createdAt","desc"),limit(100));
+ chatUnsubscribe=onSnapshot(chatQuery,{includeMetadataChanges:true},snap=>{
+  if(snap.metadata.fromCache){$("chatStatus").textContent="Waiting for chat server connection…";return}
+  chatReady=true;$("chatStatus").textContent="Connected to chat server";$("chatStatus").style.fontWeight="600";
+  const messages=snap.docs.map(d=>({id:d.id,...d.data()})).reverse();
+  const timestamps=messages.map(m=>toMillis(m.createdAt)).filter(Number.isFinite);
+  latestChatTimestamp=timestamps.length?Math.max(...timestamps):0;
+  if(chatProfile?.deviceId){
+   chatUnreadKey="sharedListsChatRead_v1_"+chatProfile.deviceId;
+   let lastRead=Number(localStorage.getItem(chatUnreadKey)||0);
+   if(!chatReadInitialized){
+    if(localStorage.getItem(chatUnreadKey)===null){
+     lastRead=latestChatTimestamp;
+     localStorage.setItem(chatUnreadKey,String(lastRead));
+    }
+    chatReadInitialized=true;
+   }
+   if(chatVisible) markChatRead();
+   else {
+    const unread=messages.some(m=>m.deviceId!==chatProfile.deviceId && toMillis(m.createdAt)>lastRead);
+    notifyParentUnread(unread);
+   }
+  }
+  const box=$("chatMessages");
+  const wasNearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<70;
+  box.innerHTML=messages.length?messages.map(m=>{
+   const mine=m.deviceId===chatProfile?.deviceId;
+   return `<div class="chat-message ${mine?"mine":""}"><div class="chat-meta"><span class="chat-author">${escapeHtml(m.displayName||"Unknown device")}</span><span>${escapeHtml(formatChatTime(m.createdAt))}</span></div><div class="chat-text">${escapeHtml(m.text||"")}</div></div>`;
+  }).join(""):'<div class="chat-empty">No messages yet. Start the conversation.</div>';
+  if(wasNearBottom)box.scrollTop=box.scrollHeight;
+ },err=>{$("chatStatus").textContent="Unable to connect to chat server";console.error("Chat listener error:",err)});
+}
+$("saveChatName").addEventListener("click",saveChatProfile);
+$("chatForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!chatProfile?.displayName&&!saveChatProfile())return;
+ const textValue=$("chatInput").value.trim();
+ if(!textValue)return;
+ if(!chatReady){alert("Chat is still connecting. Please try again in a moment.");return}
+ const send=$("chatSend");send.disabled=true;
+ try{
+  await addDoc(collection(db,"sharedChatMessages"),{
+   text:textValue,displayName:chatProfile.displayName,deviceId:chatProfile.deviceId,createdAt:serverTimestamp()
+  });
+  $("chatInput").value="";
+ }catch(err){alert("Message could not be sent: "+err.message);console.error(err)}
+ finally{send.disabled=false}
+});
+loadChatProfile();
+startChat();
+</script></body></html>

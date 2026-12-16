@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5f0">
+<title>BabyLia | Family Dashboard</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#292b2a;--muted:#777b77;--line:#e9e7e1;--green:#527c69;--green-soft:#eaf2ed}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;max-width:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.dashboard-header{width:100%;background:#fff;border-bottom:1px solid var(--line);padding:14px 20px 12px;position:relative;z-index:2}
+.header-inner{width:100%;max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:750}
+.brand-title{font-size:21px;line-height:1.2;margin:2px 0 0;letter-spacing:-.4px}
+.brand-subtitle{font-size:12px;color:var(--muted);margin-top:3px}
+.nav{display:flex;gap:8px;max-width:100%;overflow-x:auto;padding:2px}
+.nav button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:9px 15px;white-space:nowrap;cursor:pointer}
+.nav button.active{background:var(--green);border-color:var(--green);color:#fff}
+.content{height:calc(100dvh - 86px);width:100%;overflow:auto}
+.app-frame{display:none;width:100%;height:100%;border:0;background:var(--bg)}
+.app-frame.active{display:block}
+@media(max-width:650px){
+ .dashboard-header{padding:11px 12px 10px}
+ .header-inner{align-items:flex-start;flex-direction:column;gap:10px}
+ .brand-title{font-size:19px}
+ .nav{width:100%}
+ .nav button{padding:8px 13px}
+ .content{height:calc(100dvh - 112px);overflow:auto}
+}
+
+.nav button{position:relative}
+.unread-dot{display:inline-block;width:9px;height:9px;margin-left:7px;border-radius:50%;background:#d94343;vertical-align:middle;box-shadow:0 0 0 2px #fff}
+.unread-dot[hidden]{display:none}
+
+
+.dashboard-header{background:#fffefd!important;border-bottom:1px solid #eee6e0!important}
+.header-inner{max-width:1240px!important}
+.brand-eyebrow{font-family:'Nunito',sans-serif!important;font-size:11px!important;letter-spacing:.14em!important;color:#456c55!important;font-weight:900!important}
+.brand-title{font-family:'Quicksand','Nunito',sans-serif!important;font-size:23px!important;font-weight:900!important;color:#403b39!important}
+.brand-subtitle{font-family:'Nunito',sans-serif!important;font-size:13px!important;color:#817a76!important}
+.nav button{font-family:'Nunito',sans-serif!important;font-size:14px!important;font-weight:800!important;border-color:#eee6e0!important;background:#fffefd!important;color:#817a76!important}
+.nav button.active{background:#638b73!important;border-color:#638b73!important;color:#fff!important}
+.unread-dot{background:#e05252!important;box-shadow:0 0 0 2px #fffefd!important}
+
+
+/* Reliable font application: the stylesheet is loaded in the document head. */
+html,body,button,input,select,textarea{
+ font-family:'Nunito',Arial,sans-serif!important;
+}
+h1,h2,h3,h4,.title,.brand-title{
+ font-family:'Quicksand','Nunito',Arial,sans-serif!important;
+}
+
+.header-inner{align-items:center!important}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-width:0}
+.refresh-button{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid #eee6e0;border-radius:50%;background:#fffefd;color:#527c69;cursor:pointer;box-shadow:0 2px 8px rgba(80,65,55,.05)}
+.refresh-button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.refresh-button:active{transform:rotate(-35deg);background:#edf4ed}
+@media(max-width:650px){
+ .dashboard-header{padding:9px 12px 10px!important}
+ .header-inner{width:100%;flex-direction:column!important;align-items:stretch!important;gap:8px!important}
+ .header-inner>div:first-child{width:100%;min-width:0}
+ .brand-eyebrow{font-size:10px!important;letter-spacing:.12em!important;white-space:normal}
+ .header-actions{width:100%;display:flex;align-items:center;gap:7px}
+ .nav{width:auto!important;max-width:none;min-width:0;flex:1;display:flex;gap:6px;overflow:visible;justify-content:stretch;padding:0}
+ .nav button{flex:1 1 0;min-width:0;padding:9px 5px!important;font-size:12px!important;text-align:center}
+ .refresh-button{width:37px;height:37px;flex:0 0 37px}
+}
+@media(max-width:390px){
+ .dashboard-header{padding-left:10px!important;padding-right:10px!important}
+ .nav{gap:4px}
+ .nav button{padding:8px 3px!important;font-size:11px!important}
+ .refresh-button{width:35px;height:35px;flex-basis:35px}
+}
+
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="dashboard-header">
+ <div class="header-inner">
+  <div>
+   <div class="brand-eyebrow">Family Dashboard</div>
+    </div>
+  <div class="header-actions">
+   <nav class="nav" aria-label="Dashboard sections">
+    <button type="button" class="active" data-view="baby">Baby Care</button>
+    <button type="button" data-view="lists">Checklist</button>
+    <button type="button" data-view="chat" id="chatNavButton">Chat<span class="unread-dot" id="chatUnreadDot" aria-label="Unread messages" hidden></span></button>
+   </nav>
+   <button type="button" class="refresh-button" id="refreshApp" aria-label="Refresh app" title="Refresh app">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.9 9a7.5 7.5 0 0 1 12.6-2L20 12M4 17v-5h5m10.1 3a7.5 7.5 0 0 1-12.6 2L4 12"/></svg>
+   </button>
+  </div>
+ </div>
+</header>
+<main class="content">
+ <iframe class="app-frame active" id="babyFrame" title="Baby Care Log"></iframe>
+ <iframe class="app-frame" id="listsFrame" title="Checklist"></iframe>
+ <iframe class="app-frame" id="chatFrame" title="Family Chat"></iframe>
+</main>
+<script>
+const frames = {
+ baby: document.getElementById("babyFrame"),
+ lists: document.getElementById("listsFrame"),
+ chat: document.getElementById("chatFrame")
+};
+frames.baby.src = "baby-care.html";
+frames.lists.src = "checklist.html";
+frames.chat.src = "chat.html";
+
+document.getElementById("refreshApp").addEventListener("click", () => window.location.reload());
+const chatUnreadDot = document.getElementById("chatUnreadDot");
+function setChatUnread(unread) {
+ chatUnreadDot.hidden = !unread;
+}
+window.addEventListener("message", event => {
+ if (event.source !== frames.chat.contentWindow) return;
+ if (event.data?.type === "babylia-chat-unread") setChatUnread(Boolean(event.data.unread));
+});
+document.querySelectorAll("[data-view]").forEach(button => {
+ button.addEventListener("click", () => {
+  const view = button.dataset.view;
+  document.querySelectorAll("[data-view]").forEach(item => item.classList.toggle("active", item === button));
+  Object.entries(frames).forEach(([key, frame]) => frame.classList.toggle("active", key === view));
+  frames.chat.contentWindow?.postMessage({type:"babylia-chat-visibility", visible:view === "chat"}, "*");
+ });
+});
+</script>
+</body>
+</html>

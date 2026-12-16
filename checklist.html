@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5f0">
+<title>Lists | To-Do & Shopping</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#292b2a;--muted:#777b77;--line:#e9e7e1;--green:#527c69;--green-soft:#eaf2ed;--orange:#c77a35;--orange-soft:#fff1e3;--red:#a34232;--shadow:0 8px 28px rgba(35,42,37,.06)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;max-width:100%;overflow-x:hidden}body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:100%;max-width:1050px;margin:auto;padding:28px 16px 50px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--green);font-weight:750}.title{font-size:30px;letter-spacing:-.8px;margin:3px 0}.subtitle{color:var(--muted);font-size:13px}.status{font-size:12px;color:var(--green)!important;margin:0 2px 14px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}.tab{border:1px solid var(--line);background:#fff;color:var(--muted);padding:10px 17px;border-radius:999px;font-weight:700}.tab.active{background:var(--green);border-color:var(--green);color:#fff}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);min-width:0}.panel{padding:15px}.panel-head,.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.panel-head{margin-bottom:12px}.panel-head h2,.section-head h2{font-size:16px;margin:0}.list-nav{display:flex;flex-direction:column;gap:6px}.list-btn{width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:10px 11px;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px}.list-btn.active{background:var(--green-soft);color:#315b46;font-weight:700}.list-btn small{color:var(--muted);font-size:11px}.main{min-width:0}.card{padding:19px}.section-head{margin-bottom:15px}.section-head h2{font-size:19px}.muted{color:var(--muted);font-size:13px}.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;min-height:40px}.primary{background:var(--green);color:#fff}.secondary{background:#f1f0eb;color:#464a46}.danger{background:#fff0ed;color:var(--red)}.small{padding:7px 10px;min-height:32px;font-size:12px}.add-row{display:flex;gap:8px;margin-bottom:14px}.add-row input{flex:1;min-width:0}
+input,select,textarea{width:100%;min-width:0;max-width:100%;border:1px solid #deded8;border-radius:10px;padding:10px 11px;background:#fff;color:var(--ink);min-height:42px}textarea{resize:vertical;min-height:42px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:12px;font-weight:700;color:#626761}.form-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.55fr) minmax(0,1.3fr);gap:9px;align-items:end}.hidden{display:none!important}
+.table-wrap{width:100%;max-width:100%;overflow:visible;border:1px solid var(--line);border-radius:14px}table{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:#faf9f6}tr:last-child td{border-bottom:0}td input,td textarea,td select{min-height:36px;padding:7px 8px;font-size:13px}td.item-name{font-weight:750;overflow-wrap:anywhere}.qty-cell{overflow-wrap:anywhere}.notes-cell{overflow-wrap:anywhere}.bought-cell{overflow-wrap:anywhere}.status-cell{text-align:center;width:70px}.check{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;font-size:17px;font-weight:800;border:1px solid #ddd;background:#fff;color:#9b9b95}.check.full{background:var(--green-soft);border-color:#c9dfd0;color:var(--green)}.check.partial{background:var(--orange-soft);border-color:#f1d2b1;color:var(--orange)}.task-done{text-decoration:line-through;color:#92968f}.empty{text-align:center;padding:34px 12px;color:var(--muted);font-size:13px}.empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}.row-actions{display:flex;gap:5px}.task-table{min-width:0}.task-table .notes-cell{min-width:0}.progress{height:6px;background:#eeede8;border-radius:20px;overflow:hidden;margin:0 0 15px}.progress>span{display:block;height:100%;background:var(--green);width:0;transition:width .2s}.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}.notice{font-size:11px;color:var(--muted);margin-top:14px;line-height:1.5}
+@media(max-width:700px){.wrap{padding:20px 12px 36px}header{align-items:flex-start}.title{font-size:26px}.layout{grid-template-columns:1fr}.panel{padding:12px}.list-nav{flex-direction:row;overflow-x:auto;padding-bottom:3px}.list-btn{width:auto;min-width:max-content}.panel-head{margin-bottom:8px}.card{padding:14px}.form-grid{grid-template-columns:1fr 1fr}.form-grid .field:first-child{grid-column:1/-1}.add-row{margin-bottom:12px}.section-head{align-items:flex-start;flex-wrap:wrap}}
+
+.chat-card{margin-top:16px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);min-width:0}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.chat-head h2{font-size:18px;margin:0}
+.chat-identity{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.chat-identity input{max-width:220px;min-height:36px;padding:7px 9px;font-size:13px}
+.chat-messages{height:290px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:12px;background:#faf9f6;border:1px solid var(--line);border-radius:12px}
+.chat-empty{text-align:center;color:var(--muted);font-size:13px;margin:auto;padding:20px}
+.chat-message{max-width:82%;align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:9px 11px;overflow-wrap:anywhere}
+.chat-message.mine{align-self:flex-end;background:var(--green-soft);border-color:#d6e5da;border-radius:12px 12px 3px 12px}
+.chat-meta{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted);margin-bottom:3px}.chat-author{font-weight:750;color:var(--green)}.chat-text{white-space:pre-wrap;font-size:14px}
+.chat-compose{display:flex;gap:8px;margin-top:10px;align-items:flex-end}.chat-compose textarea{flex:1;min-height:42px;max-height:110px;resize:vertical}.chat-compose button{flex-shrink:0}
+.chat-hint{font-size:11px;color:var(--muted);margin-top:7px}
+@media(max-width:700px){.chat-card{padding:14px}.chat-messages{height:260px}.chat-message{max-width:92%}.chat-identity input{flex:1;max-width:none;min-width:0}.chat-compose button{padding:10px 12px}}
+
+
+/* BabyLia unified visual system */
+:root{
+ --bg:#f7f6f2;--card:#fff;--ink:#292d2a;--muted:#747b75;
+ --line:#e7e8e2;--green:#527c69;--green-soft:#eaf2ed;
+ --shadow:0 5px 20px rgba(35,42,37,.045);
+}
+html,body{background:var(--bg)!important;color:var(--ink)!important}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+.wrap{width:100%!important;max-width:1200px!important;margin:0 auto!important;padding:26px 20px 48px!important}
+.card,.panel,.chat-card{background:var(--card)!important;border:1px solid var(--line)!important;
+ border-radius:18px!important;box-shadow:var(--shadow)!important}
+.card{padding:20px!important}
+.panel{padding:17px!important}
+.title{font-size:29px!important;letter-spacing:-.7px!important;color:var(--ink)!important}
+h1,h2,h3{color:var(--ink)}
+.eyebrow{color:var(--green)!important;font-weight:750!important;letter-spacing:.12em!important}
+.tabs{gap:8px!important;margin-bottom:17px!important}
+.tab{border:1px solid var(--line)!important;background:#fff!important;color:var(--muted)!important;
+ border-radius:999px!important;padding:9px 15px!important;font-weight:700!important}
+.tab.active{background:var(--green)!important;border-color:var(--green)!important;color:#fff!important}
+.btn{border-radius:10px!important;font-weight:700!important;min-height:40px}
+.primary{background:var(--green)!important;color:#fff!important}
+.secondary{background:#f1f2ee!important;color:#454b46!important}
+input,select,textarea{border:1px solid #dedfd9!important;border-radius:10px!important;
+ background:#fff!important;color:var(--ink)!important;max-width:100%!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #c4d8cb!important;border-color:var(--green)!important}
+.notice{border-radius:12px!important}
+.foot{color:var(--muted)!important}
+@media(max-width:700px){
+ .wrap{padding:19px 12px 34px!important}
+ .title{font-size:25px!important}
+ .card{padding:15px!important}
+}
+@media(max-width:560px){
+ .wrap{padding:16px 10px 30px!important}
+ .title{font-size:23px!important}
+}
+
+
+/* BabyLia pastel design system */
+
+:root{
+ --bg:#faf7f3;--card:#fffefd;--ink:#403b39;--muted:#817a76;
+ --line:#eee6e0;--green:#638b73;--green-dark:#456c55;--green-soft:#edf4ed;
+ --peach:#fff0e9;--peach-strong:#f7d9ca;--blue:#edf5f8;--blue-strong:#dcecf1;
+ --gold:#fff4df;--shadow:0 5px 22px rgba(92,70,58,.065);
+}
+html,body{background:var(--bg)!important;color:var(--ink)!important}
+body,button,input,select,textarea{font-family:'Nunito',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+h1,h2,h3,.title,.brand-title{font-family:'Quicksand','Nunito',sans-serif!important;color:var(--ink)!important}
+h1,.title{font-size:clamp(25px,2.4vw,31px)!important;line-height:1.2!important;font-weight:800!important;letter-spacing:-.5px!important}
+h2{font-size:20px!important;line-height:1.3!important;font-weight:800!important}
+h3{font-size:16px!important;font-weight:800!important}
+.eyebrow{font-size:11px!important;line-height:1.4!important;letter-spacing:.14em!important;color:var(--green-dark)!important;font-weight:900!important}
+.subtitle,.date,.muted,.hint,.notice,.foot,.entry-sub,.cluster-range,.chat-hint{font-size:13px!important;line-height:1.5!important;color:var(--muted)!important}
+label,.field label{font-size:13px!important;font-weight:800!important;color:#625c58!important}
+.card,.panel,.chat-card,.stat{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:var(--shadow)!important}
+.card,.chat-card{padding:20px!important}
+.btn,button{font-family:'Nunito',sans-serif!important;font-weight:800!important}
+.btn{border-radius:12px!important}
+.primary,.tab.active{background:var(--green)!important;border-color:var(--green)!important;color:#fff!important}
+.secondary{background:#f4f1ed!important;color:#5d5752!important}
+.danger{background:#fff0ed!important;color:#b85b50!important}
+.tabs{gap:9px!important}
+.tab{font-size:14px!important;border-radius:999px!important;padding:10px 16px!important;background:#fffefd!important;border-color:var(--line)!important;color:var(--muted)!important}
+input,select,textarea{font-size:15px!important;border:1px solid #e7ded8!important;border-radius:12px!important;background:#fffefd!important;color:var(--ink)!important}
+input:focus,select:focus,textarea:focus{outline:2px solid #c9ddce!important;border-color:var(--green)!important}
+.stat{padding:16px!important}
+.stat strong{font-family:'Quicksand',sans-serif!important;font-size:27px!important;font-weight:800!important;color:var(--ink)!important}
+.stat span{font-size:13px!important;color:var(--muted)!important}
+.icon.feed{background:var(--peach)!important}
+.icon.cluster{background:#fff0e9!important}
+.icon.diaper{background:var(--blue)!important}
+.cluster-count{background:#ffeadf!important;color:#9b6449!important}
+.side-pill{background:var(--green-soft)!important;color:var(--green-dark)!important}
+.chat-messages{background:#faf7f3!important;border-color:var(--line)!important;border-radius:15px!important}
+.chat-message.mine{background:var(--green-soft)!important;border-color:#dce9dc!important}
+.chat-message{border-radius:14px!important;border-color:var(--line)!important}
+@media(max-width:700px){
+ .card,.chat-card{padding:15px!important}
+ h2{font-size:18px!important}
+ .stat{padding:11px!important}
+ .stat strong{font-size:22px!important}
+}
+
+
+/* Reliable font application: the stylesheet is loaded in the document head. */
+html,body,button,input,select,textarea{
+ font-family:'Nunito',Arial,sans-serif!important;
+}
+h1,h2,h3,h4,.title,.brand-title{
+ font-family:'Quicksand','Nunito',Arial,sans-serif!important;
+}
+
+
+/* Checklist tables: compact desktop tables and readable mobile item cards. */
+#todoRows,#shoppingRows,.table-wrap{min-width:0;max-width:100%;width:100%}
+.table-wrap{overflow:visible!important;border:1px solid var(--line);border-radius:14px}
+.table-wrap table{min-width:0!important;width:100%!important;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.table-wrap th,.table-wrap td{padding:10px 8px;overflow-wrap:anywhere;word-break:normal}
+.table-wrap th{font-size:11px;line-height:1.3}
+.table-wrap td{font-size:13px}
+.table-wrap td input[type="number"]{width:100%;min-width:0}
+.task-table{min-width:0!important}
+.task-table th:nth-child(1){width:27%}
+.task-table th:nth-child(2){width:43%}
+.task-table th:nth-child(3){width:12%}
+.task-table th:nth-child(4){width:18%}
+#shoppingRows table th:nth-child(1){width:19%}
+#shoppingRows table th:nth-child(2){width:14%}
+#shoppingRows table th:nth-child(3){width:25%}
+#shoppingRows table th:nth-child(4){width:16%}
+#shoppingRows table th:nth-child(5){width:10%}
+#shoppingRows table th:nth-child(6){width:16%}
+.row-actions{display:flex;gap:5px;flex-wrap:wrap}
+.row-actions .btn{padding:6px 9px;min-height:32px;font-size:12px}
+
+
+/* Compact checklist tables: one horizontal row per item on every screen. */
+.table-wrap{width:100%;max-width:100%;overflow:hidden!important}
+.table-wrap table{width:100%!important;min-width:0!important;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.table-wrap thead{display:table-header-group!important}
+.table-wrap tbody{display:table-row-group!important}
+.table-wrap tr{display:table-row!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent;box-shadow:none!important}
+.table-wrap th,.table-wrap td{display:table-cell!important;min-width:0!important;padding:8px 5px!important;vertical-align:middle!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.table-wrap td::before{content:none!important;display:none!important}
+.table-wrap th{font-size:10px!important;line-height:1.2!important;white-space:normal!important}
+.table-wrap td{font-size:11px!important;line-height:1.25!important}
+.table-wrap td.item-name{font-weight:800!important}
+.table-wrap td.notes-cell{white-space:nowrap!important}
+.table-wrap td.bought-cell>div{display:flex;align-items:center;justify-content:center;gap:3px;min-width:0;white-space:nowrap}
+.table-wrap td.bought-cell input{width:42px!important;max-width:42px!important;min-width:0!important;height:29px!important;min-height:29px!important;padding:3px!important;font-size:11px!important}
+.table-wrap td.bought-cell .muted{font-size:9px!important;white-space:nowrap}
+.table-wrap td.status-cell{text-align:center!important}
+.table-wrap td input[type="checkbox"]{width:16px!important;height:16px!important;min-height:16px!important;margin:0 auto!important}
+.table-wrap td.actions-cell{position:static!important;display:table-cell!important;width:auto!important;margin:0!important;padding:4px 3px!important;border:0!important;background:transparent!important;text-align:center!important}
+.table-wrap td.actions-cell::before{display:none!important}
+.table-wrap td.actions-cell .row-actions{display:flex!important;justify-content:center!important;gap:3px!important;flex-wrap:nowrap!important}
+.table-wrap td.actions-cell .icon-action{width:25px!important;height:25px!important;min-height:25px!important;padding:0!important;border-radius:7px!important}
+.table-wrap td.actions-cell .icon-action svg{width:13px!important;height:13px!important}
+.task-table th:nth-child(1){width:31%!important}
+.task-table th:nth-child(2){width:43%!important}
+.task-table th:nth-child(3){width:10%!important}
+.task-table th:nth-child(4){width:16%!important}
+#shoppingRows table th:nth-child(1){width:22%!important}
+#shoppingRows table th:nth-child(2){width:16%!important}
+#shoppingRows table th:nth-child(3){width:21%!important}
+#shoppingRows table th:nth-child(4){width:17%!important}
+#shoppingRows table th:nth-child(5){width:9%!important}
+#shoppingRows table th:nth-child(6){width:15%!important}
+
+/* A completed task or fully purchased item gets a soft green row. */
+.table-wrap tbody tr.is-complete td{background:#e8f3e9!important;color:#416c4d!important;border-top:1px solid #d4e7d6!important;border-bottom:1px solid #d4e7d6!important}
+.table-wrap tbody tr.is-complete td:first-child{border-left:1px solid #d4e7d6!important;border-radius:8px 0 0 8px}
+.table-wrap tbody tr.is-complete td:last-child{border-right:1px solid #d4e7d6!important;border-radius:0 8px 8px 0}
+.table-wrap tbody tr.is-complete .task-done{text-decoration:line-through;color:#66866b!important}
+.table-wrap tbody tr.is-complete input[type="number"]{background:#f7fcf7!important}
+@media(max-width:700px){
+ .table-wrap th,.table-wrap td{padding:7px 3px!important;font-size:10px!important}
+ .table-wrap th{font-size:9px!important}
+ .task-table th:nth-child(1){width:30%!important}
+ .task-table th:nth-child(2){width:42%!important}
+ .task-table th:nth-child(3){width:10%!important}
+ .task-table th:nth-child(4){width:18%!important}
+ #shoppingRows table th:nth-child(1){width:21%!important}
+ #shoppingRows table th:nth-child(2){width:15%!important}
+ #shoppingRows table th:nth-child(3){width:20%!important}
+ #shoppingRows table th:nth-child(4){width:18%!important}
+ #shoppingRows table th:nth-child(5){width:9%!important}
+ #shoppingRows table th:nth-child(6){width:17%!important}
+}
+@media(max-width:360px){
+ .table-wrap th,.table-wrap td{padding:6px 2px!important;font-size:9px!important}
+ .table-wrap th{font-size:8px!important}
+ .table-wrap td.actions-cell .icon-action{width:22px!important;height:22px!important;min-height:22px!important}
+ .table-wrap td.actions-cell .icon-action svg{width:11px!important;height:11px!important}
+}
+
+
+/* Checklist sync label matches the other tabs exactly. */
+#syncStatus{font-size:12px!important;line-height:1.4!important;font-weight:600!important;letter-spacing:0!important;color:var(--green)!important}
+
+/* Keep checklist action icons compact and visually balanced. */
+button.icon-only-control{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+button.icon-only-control svg,.btn svg{width:14px!important;height:14px!important;max-width:14px!important;max-height:14px!important;flex:0 0 14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.table-wrap td.actions-cell .icon-action{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;padding:0!important}
+.table-wrap td.actions-cell .icon-action svg{width:12px!important;height:12px!important;max-width:12px!important;max-height:12px!important}
+
+
+.date{font-family:'Nunito',Arial,sans-serif!important;font-size:13px!important;line-height:1.5!important;font-weight:500!important;color:var(--muted)!important;margin-top:2px}
+
+
+/* Match the Baby Care page's outer spacing and header rhythm. */
+.wrap{
+ width:100%!important;
+ max-width:1200px!important;
+ margin:0 auto!important;
+ padding:26px 20px 48px!important;
+}
+header{
+ display:flex!important;
+ align-items:flex-start!important;
+ justify-content:space-between!important;
+ gap:12px!important;
+ margin-bottom:22px!important;
+}
+.status{
+ font-size:12px!important;
+ line-height:1.4!important;
+ font-weight:600!important;
+ letter-spacing:0!important;
+ color:var(--green)!important;
+ margin:-8px 2px 14px!important;
+}
+@media(max-width:700px){
+ .wrap{padding:16px 12px 32px!important}
+ header{margin-bottom:22px!important;gap:8px!important}
+}
+@media(max-width:560px){
+ .wrap{padding:16px 10px 30px!important}
+}
+
+
+/* Table header readability: wrap all labels and keep them centered. */
+.table-wrap table thead th {
+  text-align: center !important;
+  vertical-align: middle !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  height: auto !important;
+  line-height: 1.25 !important;
+  padding: 8px 4px !important;
+  font-size: 9px !important;
+}
+
+
+/* Final checklist table polish: never clip or split words inside headers. */
+.table-wrap table { table-layout: fixed !important; }
+.table-wrap thead th {
+  text-align: center !important;
+  vertical-align: middle !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  hyphens: none !important;
+  height: auto !important;
+  min-height: 38px !important;
+  padding: 7px 3px !important;
+  font-size: 9px !important;
+  line-height: 1.25 !important;
+  letter-spacing: .025em !important;
+}
+.task-table th:nth-child(1) { width: 32% !important; }
+.task-table th:nth-child(2) { width: 38% !important; }
+.task-table th:nth-child(3) { width: 12% !important; }
+.task-table th:nth-child(4) { width: 18% !important; }
+
+#shoppingRows table th:nth-child(1) { width: 19% !important; }
+#shoppingRows table th:nth-child(2) { width: 15% !important; }
+#shoppingRows table th:nth-child(3) { width: 22% !important; }
+#shoppingRows table th:nth-child(4) { width: 15% !important; }
+#shoppingRows table th:nth-child(5) { width: 11% !important; }
+#shoppingRows table th:nth-child(6) { width: 18% !important; }
+
+.table-wrap th, .table-wrap td {
+  overflow: hidden !important;
+}
+.table-wrap thead th {
+  overflow: visible !important;
+}
+
+/* Consistent, smaller action buttons with centered, clean line icons. */
+.table-wrap td.actions-cell .row-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  flex-wrap: nowrap !important;
+}
+.table-wrap td.actions-cell .icon-action {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 28px !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  padding: 0 !important;
+  border: 1px solid #eee7e1 !important;
+  border-radius: 8px !important;
+  background: #f7f4f0 !important;
+  color: #625c56 !important;
+  box-shadow: none !important;
+}
+.table-wrap td.actions-cell .icon-action.danger,
+.table-wrap td.actions-cell .icon-action[aria-label*="Delete"],
+.table-wrap td.actions-cell .icon-action[title*="Delete"] {
+  background: #fff1ee !important;
+  border-color: #f7e2dd !important;
+  color: #b86a60 !important;
+}
+.table-wrap td.actions-cell .icon-action svg {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+@media(max-width:700px) {
+  .table-wrap thead th {
+    font-size: 8px !important;
+    padding: 7px 2px !important;
+    line-height: 1.2 !important;
+  }
+  .table-wrap td.actions-cell .icon-action {
+    flex-basis: 25px !important;
+    width: 25px !important;
+    height: 25px !important;
+    min-width: 25px !important;
+    min-height: 25px !important;
+    border-radius: 7px !important;
+  }
+  .table-wrap td.actions-cell .icon-action svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+}
+
+
+/* Readable checklist cells: allow names and notes to wrap naturally. */
+.table-wrap td.item-name,
+.table-wrap td.notes-cell {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  hyphens: none !important;
+  height: auto !important;
+}
+.table-wrap td.item-name {
+  text-align: left !important;
+}
+.table-wrap td.notes-cell {
+  text-align: center !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.25 !important;
+}
+
+/* Shopping table: reserve the combined Status + action area for the heading. */
+#shoppingRows table th:nth-child(1) { width: 20% !important; }
+#shoppingRows table th:nth-child(2) { width: 14% !important; }
+#shoppingRows table th:nth-child(3) { width: 20% !important; }
+#shoppingRows table th:nth-child(4) { width: 16% !important; }
+#shoppingRows table th:nth-child(5) { width: 12% !important; }
+#shoppingRows table th:nth-child(5)[colspan="2"] { width: 30% !important; }
+#shoppingRows table td:nth-child(1) {
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+}
+#shoppingRows table td:nth-child(3) {
+  text-align: center !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
+#shoppingRows table td.status-cell { width: 12% !important; }
+#shoppingRows table td.actions-cell { width: 18% !important; }
+
+/* Keep To-Do table task names and notes readable as well. */
+.task-table td.item-name { white-space: normal !important; overflow-wrap: break-word !important; }
+.task-table td.notes-cell { text-align: center !important; white-space: normal !important; overflow-wrap: anywhere !important; }
+
+@media(max-width:700px) {
+  .table-wrap td.item-name,
+  .table-wrap td.notes-cell {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+  #shoppingRows table th:nth-child(1) { width: 20% !important; }
+  #shoppingRows table th:nth-child(2) { width: 14% !important; }
+  #shoppingRows table th:nth-child(3) { width: 20% !important; }
+  #shoppingRows table th:nth-child(4) { width: 16% !important; }
+  #shoppingRows table th:nth-child(5)[colspan="2"] { width: 30% !important; }
+  #shoppingRows table td.status-cell { width: 12% !important; }
+  #shoppingRows table td.actions-cell { width: 18% !important; }
+}
+
+
+/* Center the entered quantity in the Bought Qty field. */
+#shoppingRows input[type="number"],
+#shoppingRows input.bought-qty,
+#shoppingRows .bought-qty-input {
+  text-align: center !important;
+}
+
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrap">
+<header><div><div class="eyebrow">Keep Things in Order</div><h1 class="title">My Lists</h1><div class="date" id="listTodayLabel"></div></div><button class="btn secondary small icon-only-control" id="renameList" type="button" aria-label="Rename List" title="Rename List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button></header>
+<div class="status" id="syncStatus">Connecting to the online database…</div>
+<div class="tabs"><button class="tab active" data-mode="todo">To-Do Lists</button><button class="tab" data-mode="shopping">Shopping Lists</button></div>
+<div class="layout">
+<aside class="panel"><div class="panel-head"><h2 id="listHeading">My To-Do Lists</h2><button class="btn primary small icon-only-control" id="newList" aria-label="New List" title="New List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div class="list-nav" id="listNav"></div></aside>
+<main class="main"><section class="card">
+<div class="section-head"><div><h2 id="activeTitle">Select a list</h2><div class="muted" id="listSummary">Create a List to Get Started.</div></div><button class="btn danger small icon-only-control" id="deleteList" aria-label="Delete List" title="Delete List"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button></div>
+<div class="progress"><span id="progressBar"></span></div>
+<div id="todoPanel" class="hidden">
+<form id="todoForm"><div class="form-grid"><div class="field"><label for="taskName">Task Name</label><input id="taskName" placeholder="What needs to be done?" required></div><div class="field"><label for="taskNotes">Notes</label><input id="taskNotes" placeholder="Optional Note"></div><div class="field"><button class="btn primary icon-only-control" type="submit" aria-label="Add Task" title="Add Task"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div></form>
+<div id="todoRows" style="margin-top:16px"></div>
+</div>
+<div id="shoppingPanel" class="hidden">
+<form id="shoppingForm"><div class="form-grid"><div class="field"><label for="itemName">Item Name</label><input id="itemName" placeholder="What do you need?" required></div><div class="field"><label for="itemQty">Qty Need</label><div style="display:flex;gap:5px"><input id="itemQty" type="number" min="0.001" step="any" placeholder="Qty" required><select id="itemUnit" aria-label="Unit"><option>pcs</option><option>liters</option><option>ml</option><option>kg</option><option>g</option><option>packs</option><option>boxes</option><option>dozen</option><option>bottles</option><option>rolls</option><option>bags</option><option>sets</option></select></div></div><div class="field"><label for="itemNotes">Notes</label><input id="itemNotes" placeholder="Optional Note"></div></div><div style="display:flex;justify-content:flex-end;margin-top:9px"><button class="btn primary icon-only-control" type="submit" aria-label="Add Item" title="Add Item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></form>
+<div id="shoppingRows" style="margin-top:16px"></div>
+</div>
+<div id="noList" class="empty"><strong>No List Selected</strong>Create a list or select one from the left.</div>
+</section></main>
+</div>
+
+
+
+
+
+</div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getFirestore,collection,onSnapshot,doc,setDoc,deleteDoc,addDoc,query,orderBy,limit,serverTimestamp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyCIcGewvDeYcDSQSsdXmCcZ5eHGCx4oI9U",authDomain:"babylia-4a8f5.firebaseapp.com",projectId:"babylia-4a8f5",storageBucket:"babylia-4a8f5.firebasestorage.app",messagingSenderId:"792051337404",appId:"1:792051337404:web:1bc559e21d5cbc877da8b9"};
+const db=getFirestore(initializeApp(firebaseConfig));
+const $=id=>document.getElementById(id);
+
+const listTodayLabel=$("listTodayLabel");
+if(listTodayLabel){
+ listTodayLabel.textContent=new Date().toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"});
+}
+
+let mode="todo",lists=[],activeId=null,ready=false,unsubscribe=null,writing=new Set();
+const configs={todo:{collection:"todoLists",heading:"My To-Do Lists"},shopping:{collection:"shoppingLists",heading:"My Shopping Lists"}};
+const makeId=()=>crypto.randomUUID();
+const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const active=()=>lists.find(x=>x.id===activeId)||null;
+const coll=()=>collection(db,configs[mode].collection);
+function status(s,error=false){$("syncStatus").textContent=s;$("syncStatus").style.color=error?"#a34232":"#527c69";$("syncStatus").style.fontWeight="600"}
+function listen(){
+ if(unsubscribe)unsubscribe();ready=false;lists=[];activeId=null;render();
+ status("Connecting to the online database…");
+ unsubscribe=onSnapshot(coll(),{includeMetadataChanges:true},snap=>{
+  if(snap.metadata.fromCache){status("Waiting for a live connection to the online database…");return}
+  const previous=activeId;
+  lists=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+  ready=true;activeId=lists.some(x=>x.id===previous)?previous:(lists[0]?.id||null);
+  render();status("Synced. Connected to the online database.");
+ },err=>{ready=false;status("Database connection error: "+err.message,true)});
+}
+async function saveList(list){
+ if(!ready){alert("Please wait until the online database is connected.");return}
+ writing.add(list.id);status("Saving…");
+ try{await setDoc(doc(db,configs[mode].collection,list.id),list);status("Synced.")}
+ catch(e){status("Could not save: "+e.message,true);alert("Could not save your changes. "+e.message)}
+ finally{writing.delete(list.id)}
+}
+async function createList(){
+ if(!ready){alert("Please wait until the online database is connected.");return}
+ const name=prompt("Name your new list:");if(!name?.trim())return;
+ const id=makeId(),list={id,name:name.trim(),items:[],createdAt:Date.now(),updatedAt:Date.now()};
+ await saveList(list);activeId=id;render();
+}
+function render(){
+ $("listHeading").textContent=configs[mode].heading;
+ $("renameList").classList.toggle("hidden",!active());
+ $("deleteList").classList.toggle("hidden",!active());
+ $("todoPanel").classList.toggle("hidden",mode!=="todo"||!active());
+ $("shoppingPanel").classList.toggle("hidden",mode!=="shopping"||!active());
+ $("noList").classList.toggle("hidden",!!active());
+ $("activeTitle").textContent=active()?.name||"Select a list";
+ $("listSummary").textContent=active()?`${(active().items||[]).length} ${mode==="todo"?"tasks":"items"}`:"Create a List to Get Started.";
+ $("listNav").innerHTML=lists.length?lists.map(l=>`<button class="list-btn ${l.id===activeId?"active":""}" data-id="${escapeHtml(l.id)}"><span>${escapeHtml(l.name)}</span><small>${(l.items||[]).length}</small></button>`).join(""):`<div class="muted" style="padding:8px 3px">No lists yet</div>`;
+ $("listNav").querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>{activeId=b.dataset.id;render()}));
+ $("todoRows").innerHTML="";$("shoppingRows").innerHTML="";
+ if(!active()){$("progressBar").style.width="0%";return}
+ if(mode==="todo")renderTodo();else renderShopping();
+}
+function updateProgress(done,total){$("progressBar").style.width=total?`${done/total*100}%`:"0%";$("listSummary").textContent=`${done} of ${total} ${mode==="todo"?"tasks":"items"} completed`}
+function renderTodo(){
+ const items=active().items||[],done=items.filter(x=>x.done).length;updateProgress(done,items.length);
+ if(!items.length){$("todoRows").innerHTML='<div class="empty"><strong>No Tasks Yet</strong>Add Your First Task Above.</div>';return}
+ $("todoRows").innerHTML=`<div class="table-wrap"><table class="task-table"><thead><tr><th>Task Name</th><th>Notes</th><th>Done</th><th></th></tr></thead><tbody>${items.map(x=>`<tr class="${x.done?"is-complete":""}"><td class="item-name ${x.done?"task-done":""}" data-label="Task">${escapeHtml(x.name)}</td><td class="notes-cell" data-label="Notes">${escapeHtml(x.notes||"")}</td><td data-label="Done"><input type="checkbox" data-done="${x.id}" ${x.done?"checked":""} aria-label="Mark ${escapeHtml(x.name)} done"></td><td class="actions-cell" data-label="Actions"><div class="row-actions"><button class="btn secondary small icon-action" data-edit="${x.id}" aria-label="Edit item" title="Edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button><button class="btn danger small icon-action" data-remove="${x.id}" aria-label="Delete item" title="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button></div></td></tr>`).join("")}</tbody></table></div>`;
+ $("todoRows").querySelectorAll("[data-done]").forEach(el=>el.addEventListener("change",()=>patchItem(el.dataset.done,{done:el.checked})));
+ $("todoRows").querySelectorAll("[data-edit]").forEach(el=>el.addEventListener("click",()=>editItem(el.dataset.edit)));
+ $("todoRows").querySelectorAll("[data-remove]").forEach(el=>el.addEventListener("click",()=>removeItem(el.dataset.remove)));
+}
+function renderShopping(){
+ const items=active().items||[];let done=0;
+ items.forEach(x=>{if(Number(x.bought)>=Number(x.qty))done++});
+ updateProgress(done,items.length);
+ if(!items.length){$("shoppingRows").innerHTML='<div class="empty"><strong>Your Shopping List Is Empty</strong>Add the Items You Need Above.</div>';return}
+ $("shoppingRows").innerHTML=`<div class="table-wrap"><table><thead><tr><th>Item Name</th><th>Qty Need</th><th>Notes</th><th>Bought qty</th><th colspan="2">Status</th></tr></thead><tbody>${items.map(x=>{const q=Number(x.qty)||0,b=Number(x.bought)||0,full=q>0&&b>=q,partial=b>0&&!full;return `<tr class="${full?"is-complete":""}"><td class="item-name" data-label="Item">${escapeHtml(x.name)}</td><td class="qty-cell" data-label="Quantity">${escapeHtml(x.qty)} ${escapeHtml(x.unit)}</td><td class="notes-cell" data-label="Notes">${escapeHtml(x.notes||"")}</td><td class="bought-cell" data-label="Bought"><div style="display:flex;gap:4px;align-items:center"><input type="number" min="0" step="any" value="${escapeHtml(x.bought??0)}" data-bought="${x.id}" aria-label="Qty Have for ${escapeHtml(x.name)}"><span class="muted">${escapeHtml(x.unit)}</span></div></td><td class="status-cell" data-label="Status"><span class="check ${full?"full":partial?"partial":""}" title="${full?"Complete":partial?"Partially bought":"Not bought"}">${full||partial?"✓":"○"}</span></td><td class="actions-cell" data-label="Actions"><div class="row-actions"><button class="btn secondary small icon-action" data-edit="${x.id}" aria-label="Edit item" title="Edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button><button class="btn danger small icon-action" data-remove="${x.id}" aria-label="Delete item" title="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg></button></div></td></tr>`}).join("")}</tbody></table></div>`;
+ $("shoppingRows").querySelectorAll("[data-bought]").forEach(el=>el.addEventListener("change",()=>patchItem(el.dataset.bought,{bought:Math.max(0,Number(el.value)||0)})));
+ $("shoppingRows").querySelectorAll("[data-edit]").forEach(el=>el.addEventListener("click",()=>editItem(el.dataset.edit)));
+ $("shoppingRows").querySelectorAll("[data-remove]").forEach(el=>el.addEventListener("click",()=>removeItem(el.dataset.remove)));
+}
+async function patchItem(id,changes){const l=active();if(!l)return;const items=(l.items||[]).map(x=>x.id===id?{...x,...changes}:x);await saveList({...l,items,updatedAt:Date.now()})}
+async function removeItem(id){const l=active();if(!l||!confirm("Delete this entry?"))return;await saveList({...l,items:l.items.filter(x=>x.id!==id),updatedAt:Date.now()})}
+async function editItem(id){
+ const l=active(),item=l?.items.find(x=>x.id===id);if(!item)return;
+ const name=prompt("Item or task name:",item.name);if(name===null)return;if(!name.trim())return alert("Name cannot be empty.");
+ const notes=prompt("Notes:",item.notes||"");if(notes===null)return;
+ let changes={name:name.trim(),notes:notes.trim()};
+ if(mode==="shopping"){
+  const qty=prompt("Qty Need:",item.qty);if(qty===null)return;
+  const unit=prompt("Unit (pcs, kg, liters, packs, etc.):",item.unit);if(unit===null)return;
+  changes.qty=Math.max(0.001,Number(qty)||item.qty);changes.unit=unit.trim()||item.unit;
+ }
+ await patchItem(id,changes);
+}
+$("newList").addEventListener("click",createList);
+$("renameList").addEventListener("click",async()=>{const l=active();if(!l)return;const name=prompt("Rename this list:",l.name);if(name?.trim())await saveList({...l,name:name.trim(),updatedAt:Date.now()})});
+$("deleteList").addEventListener("click",async()=>{const l=active();if(!l||!confirm(`Delete "${l.name}" and all its entries? This cannot be undone.`))return;try{await deleteDoc(doc(db,configs[mode].collection,l.id));status("List deleted.")}catch(e){status("Could not delete: "+e.message,true)}});
+$("todoForm").addEventListener("submit",async e=>{e.preventDefault();const l=active();if(!l)return;const item={id:makeId(),name:$("taskName").value.trim(),notes:$("taskNotes").value.trim(),done:false};if(!item.name)return;await saveList({...l,items:[...(l.items||[]),item],updatedAt:Date.now()});e.target.reset()});
+$("shoppingForm").addEventListener("submit",async e=>{e.preventDefault();const l=active();if(!l)return;const item={id:makeId(),name:$("itemName").value.trim(),qty:Number($("itemQty").value),unit:$("itemUnit").value,notes:$("itemNotes").value.trim(),bought:0};if(!item.name||!item.qty||item.qty<=0)return;await saveList({...l,items:[...(l.items||[]),item],updatedAt:Date.now()});e.target.reset();$("itemUnit").value="pcs"});
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{mode=b.dataset.mode;document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===b));listen()}));
+
+
+
+listen();
+</script>
+</body>
+</html>

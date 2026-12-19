@@ -1,0 +1,33 @@
+{
+  "name": "babylia",
+  "version": "1.0.0",
+  "description": "This is the same BabyLia dashboard reorganized into separate HTML files. The three child apps are loaded as normal local pages instead of being embedded as Base64 strings inside `index.html`.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "node scripts/build-notifications.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arvinkgc/BabyLia.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/arvinkgc/BabyLia/issues"
+  },
+  "homepage": "https://github.com/arvinkgc/BabyLia#readme",
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/push-notifications": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0",
+    "esbuild": "^0.25.0"
+  }
+}

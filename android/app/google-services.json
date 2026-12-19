@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "792051337404",
+    "project_id": "babylia-4a8f5",
+    "storage_bucket": "babylia-4a8f5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:792051337404:android:4f58661c612c5b1e7da8b9",
+        "android_client_info": {
+          "package_name": "app.babylia.mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDd7-fNnlJ228U8hc9F-Gkmhdr6fOBcxpU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

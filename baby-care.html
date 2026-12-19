@@ -199,7 +199,7 @@ button.icon-only-control svg,.btn svg{width:14px!important;height:14px!important
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div><div class="eyebrow">A Little Record of the Day</div><h1 class="title">Lia’s Baby Care Log</h1><div class="date" id="todayLabel"></div></div><button class="btn secondary" id="exportBtn" type="button">Export Data</button></header>
+<header class="top"><div><div class="eyebrow">A Little Record of the Day</div><h1 class="title">Lia’s Baby Care Log</h1><div class="date" id="todayLabel"></div></div></header>
 <div class="hint" id="syncStatus" style="margin:-8px 2px 14px">Connecting to shared cloud log…</div>
 <div class="stats">
  <div class="stat"><strong id="feedCount">0</strong><span>Feeding Sessions Today</span></div>
@@ -236,7 +236,7 @@ button.icon-only-control svg,.btn svg{width:14px!important;height:14px!important
 <div class="card">
  <div class="log-head"><h2>Activity History</h2><select id="filter"><option value="today">Today</option><option value="all">All dates</option></select></div>
  <div id="entries"><div class="empty"><strong>No entries yet</strong>Your new log will appear here after you save an entry.</div></div>
- <div class="actions"><button class="btn secondary" id="downloadCsv" type="button">Download CSV</button><button class="btn danger" id="clearBtn" type="button">Clear All Data</button></div>
+ <div class="actions"><button class="btn danger" id="clearBtn" type="button">Clear All Data</button></div>
 </div>
 
 
@@ -365,7 +365,13 @@ function updateLastDiaper(){
  $('lastDiaper').textContent=latest?fmtTime(latest.time):'—';
  $('lastDiaperElapsed').textContent=latest?elapsedLabel(Date.now()-stamp(latest)):'No diaper change recorded';
 }
+function publishReminderData(){
+ if(!cloudReady)return;
+ const reminderEntries=entries.map(x=>({id:x.id,type:x.type,date:x.date,time:x.time,endTime:x.endTime||null,endDate:x.endDate||null}));
+ window.parent.postMessage({type:'babylia-reminder-data',entries:reminderEntries},window.location.origin);
+}
 function render(){
+ publishReminderData();
  const t=today(),todayEntries=entries.filter(x=>x.date===t),todayGroups=getHistoryGroups(todayEntries);
  $('feedCount').textContent=todayGroups.filter(x=>x.type==='feed'||x.type==='cluster').length;$('diaperCount').textContent=todayEntries.filter(x=>x.type==='diaper').length;
  updateLastFeeding();
@@ -387,10 +393,6 @@ function render(){
 function editEntry(id){const x=entries.find(e=>e.id===id);if(!x)return;showTab(x.type);$('editId').value=x.id;$('saveBtn').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3Z"/><path d="M7 3v6h10V3M7 21v-8h10v8"/></svg>';$('saveBtn').setAttribute('aria-label','Update Entry');$('saveBtn').title='Update Entry';$('cancelEdit').classList.remove('hidden');if(x.type==='feed'){$('feedTime').value=x.time;$('feedEndTime').value=x.endTime||x.time;$('feedDate').value=x.date;setSelected('feedBreast',x.breast)}else{$('diaperTime').value=x.time;$('diaperDate').value=x.date;$('diaperType').value=x.diaper}window.scrollTo({top:0,behavior:'smooth'})}
 $('filter').addEventListener('change',render);$('gapSetting').addEventListener('change',render);
 $('clearBtn').addEventListener('click',()=>{if(confirm('This will permanently clear all entries in your cloud account. Continue?')){if(!cloudReady){alert('Please wait for the online database connection.');return}entries=[];persist();resetEdit()}});
-function csvEscape(v){return '"'+String(v??'').replaceAll('"','""')+'"'}
-function csvText(){const cols=['date','type','time','endTime','breast','diaper'];return[cols.join(','),...entries.slice().sort((a,b)=>stamp(a)-stamp(b)).map(x=>cols.map(c=>csvEscape(x[c])).join(','))].join('\n')}
-$('downloadCsv').onclick=()=>download('baby-care-log.csv',csvText(),'text/csv');$('exportBtn').onclick=()=>download('baby-care-log-backup.json',JSON.stringify(entries,null,2),'application/json');
-function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 render();
 setInterval(()=>{updateLastFeeding();updateLastDiaper()},60000);
 </script>

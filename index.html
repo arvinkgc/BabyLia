@@ -75,6 +75,7 @@ h1,h2,h3,h4,.title,.brand-title{
  .refresh-button{width:35px;height:35px;flex-basis:35px}
 }
 
+
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,8 +121,14 @@ function setChatUnread(unread) {
  chatUnreadDot.hidden = !unread;
 }
 window.addEventListener("message", event => {
- if (event.source !== frames.chat.contentWindow) return;
- if (event.data?.type === "babylia-chat-unread") setChatUnread(Boolean(event.data.unread));
+ if (event.source === frames.chat.contentWindow && event.data?.type === "babylia-chat-unread") {
+  setChatUnread(Boolean(event.data.unread));
+  return;
+ }
+ if (event.source === frames.baby.contentWindow && event.data?.type === "babylia-reminder-data") {
+  window.__babyliaReminderEntries = event.data.entries;
+  window.dispatchEvent(new CustomEvent("babylia-reminder-data", { detail: event.data.entries }));
+ }
 });
 document.querySelectorAll("[data-view]").forEach(button => {
  button.addEventListener("click", () => {
@@ -132,5 +139,6 @@ document.querySelectorAll("[data-view]").forEach(button => {
  });
 });
 </script>
+<script type="module" src="./native-notifications.js"></script>
 </body>
 </html>
